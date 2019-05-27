@@ -30,11 +30,11 @@ Some of the above notes may not pertain to the intent parser, and may only perta
 ### Categorization
 So really, Jarvis is only going to be getting "commands" or "questions" - those _should_ be the only roots, everything is either a command or a question. If I say a statement, as in something like, "Hey Jarvis, the earth is round", Jarvis should either not respond or say something like "That's interesting Mr. Duran".
 
-So I'm going to use four roots: Command, Question, Statement, Greeting.
-Command - I want Jarvis to do something for me
-Question - I want Jarvis to answer something for me
-Statement - I want Jarvis to do nothing or (maybe) acknowledge it.
-Greeting - I want Jarvis to greet me back.
+So I'm going to use four roots: Command, Question, Statement, Greeting.  
+Command - I want Jarvis to do something for me  
+Question - I want Jarvis to answer something for me  
+Statement - I want Jarvis to do nothing or (maybe) acknowledge it.  
+Greeting - I want Jarvis to greet me back.  
 
 #### Commands
 TODO
