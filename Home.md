@@ -1,49 +1,71 @@
-# Jarvis' Intent Parser
+The ChatBot defines the intent recognition for Jarvis and nothing else using the Rasa NLU.
 
-### General
-This is Jarvis' brain - how he recognizes intent. This is separate from the voice recognition, dealing commands, responding, or anything else. This is simply to recognize intent - the translation from natural language to machine language.
+By default, Jarvis will have default intent recognition, but for the most part, Jarvis should be able to learn really easily - that's the goal.
 
-### Examples of what I want Jarvis to be able to do
-- Play music (off Spotify or Youtube)
-- Turn on/off my lights
-- Greet me when he hears me enter my condo/apartment
-- Recognize questions that should be Googled
-- Mute Jarvis responds so he just does what I command without feedback
-- Allow Jarvis to learn new commands on the fly (possibly intelligently, so similar commands are interpreted similarly)
-- Allow changing of main Jarvis settings on the fly
-- Allow for no-talking mode, say, allowing for claps instead of "turn of lights".
-- Allow Jarvis to learn different clapping patterns for different sounds
-- Get Jarvis to lock/unlock my door.
-- Get Jarvis to repeat after me.
-- Get Jarvis to be able to learn other peoples' voices on the fly, or remove them on the fly.
-- Get Jarvis to make me a drink.
-- Allow Jarvis to learn commands easily.
-- Allow Jarvis to tell jokes.
-- Allow Jarvis to play videos off Youtube.
-- Allow Jarvis to understand multiple commands off one sentence.
-- If I say, "Hey Jarvis" I'd like him to wait for a second, then respond with something like "Do you need anything Mr. Duran?", and then allow me to ask something without saying "Jarvis" or "Hey Jarvis". If I don't say anything, he can either stay quiet or respond with something like "Let me know, if you need anything".
+### Default commands
+- Search something on google/bing/duckduckgo and give me the first response
+- Get the weather
+- Get the time
+- Set reminders and alarms for relative times and absolute times, recurring or non-recurring.
+- Mute/No feedback
+- Define command
 
-Of course, this is a long list of uncategorized things I want Jarvis to be able to do for me. The next step is categorizing them and finding a way to create a syntax tree that encompasses all these intents.
+### Custom Commands
+This should allow me to easily create new custom commands without having to touch the code.
 
-Some of the above notes may not pertain to the intent parser, and may only pertain to the voice recognition, or the command executor, or whatever. However, since this is the main portion of Jarvis, the hardest part to write basically and the component that everything is dependant on, I need to make sure I get this right and try to include everything I want Jarvis to do here.
+#### Examples
 
-### Categorization
-So really, Jarvis is only going to be getting "commands" or "questions" - those _should_ be the only roots, everything is either a command or a question. If I say a statement, as in something like, "Hey Jarvis, the earth is round", Jarvis should either not respond or say something like "That's interesting Mr. Duran".
+Map a single action to a command.
+```
+Jarvis, define a new action called "lock the door"
+- Yes sir. How do I "lock the door"?
+It's an action on my phone.
+- Whenever you're ready.
+*tap the button corresponding to lock the door*
+- Okay, got it. Anything else?
+No, thanks.
+```
 
-So I'm going to use four roots: Command, Question, Statement, Greeting.  
-Command - I want Jarvis to do something for me  
-Question - I want Jarvis to answer something for me  
-Statement - I want Jarvis to do nothing or (maybe) acknowledge it.  
-Greeting - I want Jarvis to greet me back.  
+Map physical objects to Jarvis
+```
+Jarvis, I'm defining a new object called a door.
+- Yes sir. I am now aware of a "door". What can it do?
+A door has a state that is either locked or unlocked.
+- Okay, show me what's "locked" and what's "unlocked".
+*Does the action on the phone*
+- Is there anything else a "door" can do?
+No, that's all.
+- As you wish.
+```
 
-#### Commands
-TODO
+More complex physical objects
+```
+Jarvis, I'm defining a new object called a light.
+- Yes sir. I am now aware of a "light". What can it do?
+A light has a brightness that is between 0 and 100.
+- Is there anything else a "light" can do?
+Yes, a light can be toggled on or off.
+- Okay, show me what's "on" and what's "off".
+*Does the mapping on the phone*
+- Got it. Is there anything else a "light" can do?
+No, that's all, thanks.
+- My pleasure.
+```
 
-#### Question
-TODO
+Defining groups
+```
+Hey Jarvis, I'm going to categorize my lights.
+- Okay, whenever you're ready.
+These are living room lights.
+- Show me the living room lights.
+*Taps the living room lights on phone*
+- Got it. Any more?
+These are the bedroom lights.
+- Show me the bedroom lights.
+*Taps the bedroom lights*
+- Okay. Anything else?
+No, that's fine.
+- Glad to be of service, Mr. Duran
+```
 
-#### Statement
-TODO
 
-#### Greeting
-TODO
